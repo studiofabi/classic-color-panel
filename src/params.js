@@ -39,7 +39,8 @@
    * Input LUT (param 6) and Look (param 34) store a menu position, not a file name. Premiere 27 numbers
    * its menu: 0 None, 1 [Custom] (a file picked with Browse), 2 Browse..., 3 the separator line, then
    * the bundled files in name order from 4. Read from Effect Controls; LUTs added to Premiere's custom
-   * LUT folders join that sorted list and shift the positions after them.
+   * LUT folders join that sorted list and shift the positions after them. These are the names Premiere
+   * shows; when a plugin sets the number, Premiere renders a different file (see app.js).
    */
   const FIRST_FILE = 4;
   const INPUT_LUTS = [

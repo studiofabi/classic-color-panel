@@ -112,10 +112,12 @@
     return h('div', { class: 'row ctl' + (extraCls ? ' ' + extraCls : '') }, [h('div', { class: 'label', text: label }), h('div', { class: 'grow' }, control)]);
   }
 
-  // Input LUT and Look store a menu position plus the file Premiere loaded for it, and Premiere 27 only
-  // loads that file when the choice is made in its own menu. Tested: a plugin write (even "None")
-  // changes the name both panels show but not the picture. So these two only display what is set.
-  const LUT_TEXT = 'Premiere 27 does not let plugins load Looks or LUTs. Pick them in Effect Controls ▸ Lumetri Color; the choice shows here.';
+  // Input LUT and Look store a menu position. When a plugin sets that number, Premiere 27 shows the
+  // matching name but renders a different file. Tested with exported frames: Look 14, named
+  // "Monochrome Kodak 5205", rendered in colour; Look 29, named "SL CLEAN FUJI A HDR", rendered black
+  // and white. Picking in Premiere's own menu applies the named file, so these two only display what
+  // is set. Input LUT was not tested on its own and is locked for the same reason.
+  const LUT_TEXT = 'Premiere 27 renders the wrong Look or LUT when a plugin picks one. Pick them in Effect Controls ▸ Lumetri Color; the choice shows here.';
   function bindLutDisplay(key, names, onSet) {
     const dd = ui.dropdown([{ label: 'None', value: 0 }], 0, null, { cls: 'grow-dd readonly' });
     dd.setEnabled(false);

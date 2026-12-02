@@ -36,8 +36,9 @@ Shown in place but greyed out, with a note pointing to **Properties ▸ Lumetri 
 - The HSL key ranges (H/S/L bars). The preset key colours are stored, but the key ranges can't be read
 - Eyedroppers (plugins cannot sample the Program Monitor)
 - Choosing an Input LUT or a Look. Both menus show what is set on the clip, by name, but pick them in
-  **Effect Controls ▸ Lumetri Color**. Premiere 27 only loads a LUT file when it is chosen in its own menu:
-  a plugin can change the name shown there, not the picture. The reset icon leaves both as they are.
+  **Effect Controls ▸ Lumetri Color**. When a plugin sets a Look, Premiere 27 shows the name that was chosen
+  but renders a different Look. Picking it in Premiere's own menu applies the right one. Input LUT is locked
+  for the same reason. The reset icon leaves both as they are.
 - Browse… for your own LUT or Look files, Comparison View and Apply Match
 - The Source (master clip) tab
 - A true fx bypass: the **fx** button turns every section off and back on instead
